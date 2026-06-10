@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - {{ settings.site_name|default:"Ecommerz" }}{% endblock %}
+
+{% block content %}
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #ecf0f3;
+}
+
+.wrapper {
+    max-width: 350px;
+    min-height: 500px;
+    margin: 80px auto;
+    padding: 40px 30px 30px 30px;
+    background-color: #ecf0f3;
+    border-radius: 15px;
+    box-shadow: 13px 13px 20px #cbced1, -13px -13px 20px #fff;
+}
+
+
+
+.wrapper .name {
+    font-weight: 600;
+    font-size: 1.4rem;
+    letter-spacing: 1.3px;
+    padding-left: 10px;
+    color: #555;
+}
+
+.wrapper .form-field input {
+    width: 100%;
+    display: block;
+    border: none;
+    outline: none;
+    background: none;
+    font-size: 1.2rem;
+    color: #666;
+    padding: 10px 15px 10px 10px;
+    /* border: 1px solid red; */
+}
+
+.wrapper .form-field {
+    padding-left: 10px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    box-shadow: inset 8px 8px 8px #cbced1, inset -8px -8px 8px #fff;
+}
+
+.wrapper .form-field .fas {
+    color: #555;
+}
+
+.wrapper .btn {
+    box-shadow: none;
+    width: 100%;
+    height: 40px;
+    background-color: #03A9F4;
+    color: #fff;
+    border-radius: 25px;
+    box-shadow: 3px 3px 3px #b1b1b1,
+        -3px -3px 3px #fff;
+    letter-spacing: 1.3px;
+}
+
+.wrapper .btn:hover {
+    background-color: #039BE5;
+}
+
+.wrapper a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    color: #03A9F4;
+}
+
+.wrapper a:hover {
+    color: #039BE5;
+}
+
+@media(max-width: 380px) {
+    .wrapper {
+        margin: 30px 20px;
+        padding: 40px 15px 15px 15px;
+    }
+}
+    </style>
+    <div class="wrapper" style="width: 400px;">
+        <div class="name" style="text-align: center;"><img src="{{ settings.logo.url|default:'/images/luvbazar.png' }}" alt="Logo" style="height: 60px; margin: auto"><br>Login</div>
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show auth-alert" role="alert">
+            <i class="fas fa-check-circle"></i> {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger alert-dismissible fade show auth-alert" role="alert">
+            <i class="fas fa-exclamation-circle"></i> {{ form.non_field_errors }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endif %}        
+        <form class="p-3 mt-3" method="post">
+            {% csrf_token %}
+                        
+            
+            <div class="form-field d-flex align-items-center">
+                <span class="fas fa-phone"></span>
+            <input type="tel" name="phone" id="id_phone" class="auth-input" placeholder="Phone Number *" required autofocus>
+        {% if form.phone.errors %}
+            <small class="error-text"><i class="fas fa-times-circle"></i> {{ form.phone.errors.0 }}</small>
+            {% endif %}           
+        </div>                                  
+
+            
+            <div class="form-field d-flex align-items-center">
+                <span class="fas fa-key"></span>
+                <input type="password" name="password" id="id_password" class="auth-input" placeholder="Password" required>
+                         <i id="toggle-password" class="fas fa-eye field-icon margin-right"></i>
+
+            </div>
+            {% if form.password.errors %}
+            <small class="error-text"><i class="fas fa-times-circle"></i> {{ form.password.errors.0 }}</small>
+            {% endif %}
+            <div class="form-group-auth form-check-auth">
+                <input type="checkbox" name="remember_me" id="remember_me" class="form-check-input">
+                    <label class="form-check-label" for="remember_me">
+                    Remember me for 30 days
+                    </label>
+            </div>
+            <button type="submit" class="btn mt-3"><i class="fas fa-sign-in-alt"></i>Login</button>
+        </form>
+        <div class="text-center mt-4 mb-4">
+                            <a href="" class="link-forgot-password">
+                                <i class="fas fa-question-circle"></i> Forgot your password?
+                            </a>
+                             <!-- Divider -->
+                            OR
+
+                        <!-- Register Link -->
+                            New to {{ settings.site_name|default:"Ecommerz" }}? 
+                            <a href="{% url 'register' %}" class="link-auth-switch">Create account</a>
+                        </div>
+
+     <div class="auth-features mt-5">
+                        <div class="feature-item">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>Fast Delivery</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure Checkout</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-undo"></i>
+                            <span>Easy Returns</span>
+                        </div>
+    </div>                  
+</div>
+<script>
+    document.getElementById('toggle-password').addEventListener('click', function() {
+        const passwordInput = document.getElementById('id_password');
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');    });
+</script> 
+{% endblock %}

@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart - {{ settings.site_name }}{% endblock %}
+
+{% block content %}
+    <div class="container-lg py-5">
+        <h2 class="mb-4">Shopping Cart</h2>
+
+        {% if cart_items %}
+            <div class="row" id="cart-content">
+                <!-- Cart Items -->
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            {% for item in cart_items %}
+                                <div class="cart-item">
+                                    <div class="row align-items-center" style="text-align: center;">
+                                        <div class="col-md-2">
+                                            {% if item.product.image %}
+                                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="cart-item-image">
+                                            {% else %}
+                                                <div class="cart-item-image text-center" style="background-color: #f8f9fa; display: flex; align-items: center; justify-content: center;">
+                                                    <i class="fas fa-box"></i>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6><a href="{% url 'product-detail' item.product.slug %}" style="text-decoration: none; color: inherit;">{{ item.product.name }}</a></h6>
+                                            <p class="text-muted mb-0">{{item.product.category.name}}: C{{item.product.category.id}}-P{{ item.product.id }}</p>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <p class="mb-0">&#2547;{{ item.product.price }}</p>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="input-group" style="width: 120px; margin: auto;">
+                                                <button class="btn btn-outline-secondary btn-sm" type="button" onclick="updateQuantity('{{ item.id }}', -1, '{% url 'update-cart-item' item.id %}')">-</button>
+                                                <input type="number" id="quantity-{{ item.id }}" class="form-control text-center" value="{{ item.quantity }}" min="1" readonly>
+                                                <button class="btn btn-outline-secondary btn-sm" type="button" onclick="updateQuantity('{{ item.id }}', 1, '{% url 'update-cart-item' item.id %}')">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <p class="mb-0 fw-bold">&#2547;{{ item.get_total_price }}</p>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <a href="{% url 'remove-from-cart' item.id %}" class="btn btn-sm btn-danger" title="Remove item">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                        {% if item.product.is_size %}
+                                            <div class="col-md-2" style="width: 150px;text-align: center; margin: auto;pading-top: 10px;">
+                                                <div class="input-group input-group-sm">
+                                                    Size: <input type="text" 
+                                                           class="form-control product-size-edit" 
+                                                           id="size-{{ item.id }}"
+                                                           value="{{ item.size|default_if_none:'' }}" 
+                                                           placeholder="Enter size"
+                                                           list="sizes-cart-{{ item.id }}"
+                                                           data-item-id="{{ item.id }}"
+                                                           data-url="{% url 'update-cart-item' item.id %}">
+                                                    <datalist id="sizes-cart-{{ item.id }}">
+                                                        {% if item.product.sizes %}
+                                                            {% for size in item.product.sizes %}
+                                                                <option value="{{ size }}">{{ size }}</option>
+                                                            {% endfor %}
+                                                        {% else %}
+                                                            <option value="XS">XS</option>
+                                                            <option value="S">S</option>
+                                                            <option value="M">M</option>
+                                                            <option value="L">L</option>
+                                                            <option value="XL">XL</option>
+                                                            <option value="XXL">XXL</option>
+                                                            <option value="Free">Free</option>
+                                                        {% endif %}
+                                                    </datalist>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                        
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Continue Shopping -->
+                    <div class="mt-4 d-flex justify-content-between">
+                        <a href="{% url 'products-list' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left"></i> Continue Shopping
+                        </a>
+                        <form action="{% url 'clear-cart' %}" method="POST" onsubmit="return confirm('Are you sure you want to clear your cart?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger">
+                                <i class="fas fa-trash"></i> Clear Cart
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="card position-sticky" style="top: 20px;">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">Order Summary</h5>
+                            
+                            <div class="mb-3 pb-3 border-bottom">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Subtotal:</span>
+                                    <span>&#2547;{{ cart_total }}</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Shipping:</span>
+                                    <span class="text-success">&#2547;20</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>Tax:</span>
+                                    <span>&#2547;{{ tax_total }}</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-4">
+                                <strong>Total:</strong>
+                                <strong class="text-primary" style="font-size: 1.25rem;">&#2547;{{ order_total }}</strong>
+                            </div>
+                              <a href="{% url 'checkout' %}" class="btn btn-primary btn-lg w-100 mb-3">
+                                    <i class="fas fa-credit-card"></i> Proceed to Checkout
+                                </a>
+{% comment %} 
+                            {% if user.is_authenticated %}
+                                <a href="{% url 'checkout' %}" class="btn btn-primary btn-lg w-100 mb-3">
+                                    <i class="fas fa-credit-card"></i> Proceed to Checkout
+                                </a>
+                            {% else %}
+                                <a href="{% url 'login' %}" class="btn btn-primary btn-lg w-100 mb-3">
+                                    <i class="fas fa-sign-in-alt"></i> Login to Checkout
+                                </a>
+                                <p class="text-center text-muted small">
+                                    Don't have an account? <a href="{% url 'register' %}">Register here</a>
+                                </p>
+                            {% endif %} {% endcomment %}
+
+                            <!-- Promo Code -->
+                            <div class="mt-4 pt-4 border-top">
+                                <label for="promo" class="form-label">Promo Code:</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="promo" placeholder="Enter code">
+                                    <button class="btn btn-outline-secondary" type="button">Apply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-info text-center py-5">
+                <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 20px; display: block;"></i>
+                <h5>Your cart is empty</h5>
+                <p class="text-muted">Start shopping to add items to your cart</p>
+                <a href="{% url 'products-list' %}" class="btn btn-primary mt-3">
+                    <i class="fas fa-shopping-bag"></i> Continue Shopping
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+
+
+    <script>
+        function updateQuantity(itemId, change, url) {
+            const input = document.getElementById('quantity-' + itemId);
+            let newQuantity = parseInt(input.value) + change;
+            
+            if (newQuantity < 1) return;
+            
+            const formData = new FormData();
+            formData.append('quantity', newQuantity);
+            
+            // Include size if product has sizes
+            const sizeInput = document.getElementById('size-' + itemId);
+            if (sizeInput) {
+                const sizeValue = sizeInput.value.trim();
+                if (sizeValue !== '' && sizeValue !== 'None') {
+                    formData.append('size', sizeValue);
+                }
+            }
+            
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    location.reload();
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+
+        // Handle size change
+        document.addEventListener('DOMContentLoaded', function() {
+            const sizeInputs = document.querySelectorAll('.product-size-edit');
+            sizeInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const itemId = this.dataset.itemId;
+                    const url = this.dataset.url;
+                    const newSize = this.value.trim();
+                    const quantityInput = document.getElementById('quantity-' + itemId);
+                    const quantity = quantityInput ? parseInt(quantityInput.value) : 1;
+                    
+                    if (!newSize) {
+                        alert('Please enter a size');
+                        this.focus();
+                        return;
+                    }
+                    
+                    const formData = new FormData();
+                    formData.append('quantity', quantity);
+                    formData.append('size', newSize);
+                    
+                    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+                    
+                    fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': csrfToken,
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'success') {
+                            location.reload();
+                        } else {
+                            alert(data.message || 'Error updating cart');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Error updating size');
+                    });
+                });
+            });
+        });
+    </script>
+{% endblock %}
