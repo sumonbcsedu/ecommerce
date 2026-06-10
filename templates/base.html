@@ -159,7 +159,6 @@
         }
 
         .product-image {
-            height: 250px;
             object-fit: cover;
             background-color: #e9ecef;
             display: flex;
@@ -372,6 +371,10 @@
             .hero p {
                 font-size: 1rem;
             }
+            .product-rating {
+            margin-bottom: 0px;
+        }
+        
         }
 
         @media (max-width: 576px) {
@@ -511,6 +514,9 @@
             padding: 0;
             float: right;
         }
+        .mb-3 {
+            margin-bottom: 0rem !important; 
+        }
         @media (max-width: 768px) {
             .search-bar {
                 margin-top: 0px !important;
@@ -530,6 +536,10 @@
                 width: 100%;
                 transform: translateX(1.30%);
             }
+            .product-rating {
+            margin-bottom: 0px;
+            font-size: 0.6rem;
+         }
         }
         @media (min-width: 992px) {
             .container, .container-lg, .container-md, .container-sm {
@@ -554,9 +564,119 @@
        nav{
         margin-bottom: 2px !important;
        }
-       
+       @media(max-width: 576px){
+        .search-n-bag {
+            width: 100%;
+            transform: translateX(1.30%);
+        }
+         .product-rating {
+            margin-bottom: 0px;
+            font-size: 0.6rem;
+         }
+         .btn-view-details{
+            display: none;
+         }
+         .product-size {
+            font-size: 10px;
+       }
+    }
     </style>
     {% block extra_css %}{% endblock %}
+    <style>
+    .category-top-section{
+        display:none;
+    }
+    .h5-product-name{
+        text-align: center;
+    }
+   .icon-responsive {
+        height: calc(133px + (270 - 133) * ((100vw - 480px) / (1280 - 480)));
+    }
+ 
+   .card-img-top {
+        height: calc(133px + (270 - 133) * ((100vw - 480px) / (1280 - 480)));
+    }
+   .category-img{
+        width: calc(120px + (160 - 120) * ((100vw - 480px) / (1280 - 480)));
+        height: calc(120px + (160 - 120) * ((100vw - 480px) / (1280 - 480)));
+        border-width: 8px; 
+        border-color: #fdfdfd; 
+        border-style: solid;
+        object-fit: cover;
+     }
+     .product-size {
+        field-sizing: content;
+        width: calc(120px + (160 - 120) * ((100vw - 480px) / (1280 - 480)));
+        text-align: center;
+     }
+    @media (max-width: 768.8px) {
+        .category-top-section{
+            display:block;
+        }
+        .category-down-section{
+            display:none;
+
+        }
+        .card-img-top {
+            height: 270px !important;
+        }
+    .col-md-4 {
+        flex: 0 0 auto;
+        width: 50%;
+    }
+     .col-md-4 {
+        flex: 0 0 auto;
+        width: 50%;
+    }
+    .btn-view-details,.btn-add-to-cart{
+        font-size: 0.8rem;
+        padding: 0.25rem 0.25rem;
+    }
+    .h5-product-name{
+        font-size: 0.9rem;
+    }
+    .h5-price{
+        font-size: 0.9rem;
+    }
+    .div-price-rating {
+        font-size: 0.8rem;
+        display: flex;
+        flex-direction: column;
+    }
+   
+   
+    }
+
+    @media(max-width: 360px ) {
+
+        
+        .card-img-top {
+            height: 150px !important;
+        }
+         .btn-add-to-cart{
+            font-size: 0.6rem;
+            padding: 0.25rem 0.25rem;
+        }
+        .btn-view-details{
+            font-size: 0.6rem;
+            padding: 0.25rem 0.25rem;
+            display: none;
+        }
+
+        
+    .h5-product-name{
+        font-size: 0.8rem;
+    }
+    .h5-price{
+        font-size: 0.8rem;
+    }
+    .div-price-rating {
+        font-size: 0.8rem;
+        display: flex;
+        flex-direction: column;
+    }
+    }
+    </style>
 </head>
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
@@ -861,7 +981,7 @@
                     const buttons = document.querySelectorAll(`.add-to-cart-btn[data-product-id="${productId}"]`);
                     if (buttons.length > 0) {
                         buttons.forEach(button => {
-                            button.innerHTML = '<i class="fas fa-check"></i> Add another one';
+                            button.innerHTML = '<i class="fas fa-shopping-cart"></i> Add again <i class="fas fa-check"></i>';
                             //button.disabled = true;
                             button.classList.remove('btn-outline-primary');
                             button.classList.add('btn-primary');
@@ -869,7 +989,7 @@
                         });
                     } else if (btn) {
                         // Fallback for buttons without the class
-                        btn.innerHTML = '<i class="fas fa-check"></i> Add another one';
+                        btn.innerHTML = '<i class="fas fa-shopping-cart"></i> Add again <i class="fas fa-check"></i>';
                         //btn.disabled = true;
                          btn.style.opacity = '1';
                         btn.classList.remove('btn-outline-primary');
@@ -975,14 +1095,12 @@
         document.addEventListener('DOMContentLoaded', function() {
             const searchInput = document.getElementById('search-input');
             const resultsContainer = document.getElementById('search-results');
-            
             if (searchInput && resultsContainer) {
                 let timeoutId;
 
                 searchInput.addEventListener('input', function() {
                     clearTimeout(timeoutId);
                     const query = this.value;
-                    
                     if (query.length < 2) {
                         resultsContainer.style.display = 'none';
                         return;

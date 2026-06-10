@@ -5,93 +5,41 @@
 {% block title %}{{ settings.site_name }}{% endblock %}
 
 {% block content %}
+
+
+<section class="hero-section-carousel" style="background-repeat: no-repeat;background-size: cover;">
+      
+
+<section class="py-5 overflow-hidden category-top-section" style="background-repeat: no-repeat;background-size: cover;">
+      <div class="container-lg" style="margin:2px; padding:0;">
+       
+        <div class="row" style="margin-top: -20px; margin-bottom: -20px; margin-left: -15px; margin-right: -15px;padding: 0;">
+          <div class="col-md-12">
+
+            <div class="category-carousel swiper" style="background:#ffffff80; border-radius: 10px;">
+              <div class="swiper-wrapper owl-carousel-category owl-theme" >
+                {% for category in categories %}
+                <div class="swiper-slide">
+                  <a href="{% url 'category' category.slug %}" class="text-center text-decoration-none d-block">
+                    <img src="{% if category.image %}{{ category.image.url }}{% else %}{% static 'images/category-thumb-1.jpg' %}{% endif %}" class="rounded-circle category-img-top" alt="{{ category.name }}" title="{{ category.name }}" loading="lazy"> 
+                    <h4 class="category-title-top" style="font-family: 'SolaimanLipi', sans-serif;">{{ category.name }}</h4>
+                  </a>
+                </div>
+                {% endfor %}
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+      <hr>
+    </section>
     
-<style>
-    
-   .icon-responsive {
-        height: calc(133px + (270 - 133) * ((100vw - 480px) / (1280 - 480)));
-    }
- 
-   .card-img-top {
-        height: calc(133px + (270 - 133) * ((100vw - 480px) / (1280 - 480)));
-    }
-   .category-img{
-        width: calc(120px + (160 - 120) * ((100vw - 480px) / (1280 - 480)));
-        height: calc(120px + (160 - 120) * ((100vw - 480px) / (1280 - 480)));
-        border-width: 8px; 
-        border-color: #fdfdfd; 
-        border-style: solid;
-        object-fit: cover;
-     }
-     .product-size {
-        field-sizing: content;
-        width: calc(120px + (160 - 120) * ((100vw - 480px) / (1280 - 480)));
-        text-align: center;
-     }
-    @media (max-width: 768.8px) {
-        .card-img-top {
-            height: 200px !important;
-        }
-    .col-md-4 {
-        flex: 0 0 auto;
-        width: 50%;
-    }
-     .col-md-4 {
-        flex: 0 0 auto;
-        width: 50%;
-    }
-    .btn-view-details,.btn-add-to-cart{
-        font-size: 0.8rem;
-        padding: 0.25rem 0.25rem;
-    }
-    .h5-product-name{
-        font-size: 0.9rem;
-    }
-    .h5-price{
-        font-size: 0.9rem;
-    }
-    .div-price-rating {
-        font-size: 0.8rem;
-        display: flex;
-        flex-direction: column;
-    }
-   
-   
-    }
-
-    @media(max-width: 360px ) {
-
-        
-        .card-img-top {
-            height: 150px !important;
-        }
-         .btn-add-to-cart{
-            font-size: 0.6rem;
-            padding: 0.25rem 0.25rem;
-        }
-        .btn-view-details{
-            font-size: 0.6rem;
-            padding: 0.25rem 0.25rem;
-            display: none;
-        }
-
-        
-    .h5-product-name{
-        font-size: 0.8rem;
-    }
-    .h5-price{
-        font-size: 0.8rem;
-    }
-    .div-price-rating {
-        font-size: 0.8rem;
-        display: flex;
-        flex-direction: column;
-    }
-    }
-    </style>
-    <section class="hero-section-carousel" style="background-repeat: no-repeat;background-size: cover;">
-      <div class="container-lg">
+        <div class="container-lg">
         <div class="row">
+            
           <div class="col-lg-6 pt-5 mt-5">
             <h2><span class="fw-bold text-primary">Organic</span> Foods at your <span class="fw-bold">Doorsteps</span></h2>
             <p class="fs-4">Any time, any place, instant delivery.</p>
@@ -173,7 +121,7 @@
     </section>
 
 
-        <section class="py-5 overflow-hidden">
+<section class="py-5 overflow-hidden category-down-section">
       <div class="container-lg">
         <div class="row">
           <div class="col-md-12">
@@ -286,8 +234,7 @@
 
                             <div class="mt-auto">
                                 {% if product.is_size %}
-                                            <div class="mb-2">
-                                                <label for="size-{{ product.id }}" class="form-label mb-1" style="font-size: 0.9rem;">Size:</label>
+                                            <div class="mb-2" style="display: flex; flex-direction: row; align-items: center; text-align: center; justify-content: center;">
                                                 <input type="text" 
                                                        id="size-{{ product.id }}" 
                                                        class="form-control form-control-sm product-size" 
@@ -316,7 +263,7 @@
                                     <button class="btn btn-primary w-100 add-to-cart-btn btn-add-to-cart" 
                                             id="add-btn-{{ product.id }}"
                                             data-id="{{ product.id }}" onclick="addToCart({{ product.id }}, this)">
-                                        Add to Cart
+                                        <i class="fas fa-shopping-cart"></i> Add to Cart
                                     </button>
                                 {% else %}
                                     <button class="btn btn-secondary w-100" disabled>Out of Stock</button>
@@ -382,6 +329,7 @@
                     <h2 class="mb-0" style="font-family: 'SolaimanLipi', sans-serif;">{{ category.name }}</h2>
                     <a href="{% url 'products-list' %}?category={{ category.slug }}" class="btn btn-outline-primary btn-sm">View All <i class="fas fa-arrow-right"></i></a>
                 </div>
+                <hr>
                 <div class="owl-carousel owl-theme product-carousel">
                     {% for product in category.products.all %}
                    
@@ -461,7 +409,7 @@
                                     <button class="btn btn-primary w-100 add-to-cart-btn btn-add-to-cart" 
                                             id="add-btn-{{ product.id }}"
                                             data-id="{{ product.id }}" onclick="addToCart({{ product.id }}, this)">
-                                        Add to Cart
+                                        <i class="fas fa-shopping-cart"></i> Add to Cart
                                     </button>
                                 {% else %}
                                     <button class="btn btn-secondary w-100" disabled>Out of Stock</button>
@@ -615,6 +563,25 @@
         opacity: 0.5;
         cursor: not-allowed;
     }
+    @media(max-width: 768.9px) {
+        
+        .category-carousel .swiper-slide {
+            padding: 0 0px;
+            flex-shrink: 1;
+        }
+        .category-img-top {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 5px solid #ffffff;
+        }
+        .category-title-top {
+            margin-top: 5px;
+            font-size: 12px;
+            color: #110101;
+        }
+        
+    }
 </style>
 {% endblock %}
 
@@ -645,6 +612,7 @@
             spaceBetween: 20,
             freeMode: true,
             loop: false,
+            dots:true,
             grabCursor: true,
             touchEventsTarget: 'wrapper',
             allowTouchMove: true,
@@ -654,6 +622,10 @@
             navigation: {
                 nextEl: '.category-carousel-next',
                 prevEl: '.category-carousel-prev',
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true, // Allows users to click dots to jump to a slide
             },
             keyboard: {
                 enabled: true,
@@ -682,7 +654,10 @@
                 }
             }
         });
+
+       
     });
+
    $('.owl-carousel').owlCarousel({
     loop: false,
     dots:false,
@@ -702,5 +677,6 @@
         }
     }
 });
+
 </script>
 {% endblock %}

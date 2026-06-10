@@ -10,9 +10,7 @@
     .icon-responsive {
         height: calc(133px + (270 - 133) * ((100vw - 480px) / (1280 - 480)));
     }
-   .card-img-top {
-        height: calc(133px + (270 - 133) * ((100vw - 480px) / (1280 - 480)));
-    }
+
 
     @media (max-width: 768.8px) {
     .col-md-4 {
@@ -276,42 +274,38 @@
                     </div> {% endcomment %}
 
                     {% if product.is_size %}
-                        <div class="mb-4">
-                            <label for="size-{{ product.id }}" class="form-label">Size:</label>
-                            <div class="input-group">
-                                <input type="text" 
-                                       id="size-{{ product.id }}" 
-                                       class="form-control product-size" 
-                                       placeholder="Enter size (e.g., S, M, L, XL) or choose from list"
-                                       list="sizes-{{ product.id }}"
-                                       required>
-                                <datalist id="sizes-{{ product.id }}">
-                                    {% if product.sizes %}
-                                        {% for size in product.sizes %}
-                                            <option value="{{ size }}">{{ size }}</option>
-                                        {% endfor %}
-                                    {% else %}
-                                        <option value="XS">XS</option>
-                                        <option value="S">S</option>
-                                        <option value="M">M</option>
-                                        <option value="L">L</option>
-                                        <option value="XL">XL</option>
-                                        <option value="XXL">XXL</option>
-                                        <option value="Free">Free</option>
-                                    {% endif %}
-                                </datalist>
-                            </div>
-                            <small class="text-muted">Select from suggestions or enter custom size</small>
-                        </div>
-                    {% endif %}
+                                            <div class="mb-2" style="display: flex; flex-direction: row; align-items: center;">
+                                                <input type="text" 
+                                                       id="size-{{ product.id }}" 
+                                                       class="form-control form-control-sm " 
+                                                       placeholder="Select or enter size"
+                                                       list="sizes-{{ product.id }}" style="max-width: 300px; height: 38px;">
+                                                <datalist id="sizes-{{ product.id }}">
+                                                    {% if product.sizes %}
+                                                        {% for size in product.sizes %}
+                                                            <option value="{{ size }}">{{ size }}</option>
+                                                        {% endfor %}
+                                                    {% else %}
+                                                        <option value="XS">XS</option>
+                                                        <option value="S">S</option>
+                                                        <option value="M">M</option>
+                                                        <option value="L">L</option>
+                                                        <option value="XL">XL</option>
+                                                        <option value="XXL">XXL</option>
+                                                        <option value="Free">Free</option>
+                                                    {% endif %}
+                                                </datalist>
+                                            </div>
+                                        {% endif %}
+                                
 
                     <div class="mb-4">
                         <!-- Add to Cart Button -->
-                        <button class="btn btn-primary w-100 add-to-cart-btn" 
+                        <button class="btn btn-primary btn-lg me-2 add-to-cart-btn btn-add-to-cart" 
                                 id="add-btn-{{ product.id }}"
                                 data-id="{{ product.id }}"
-                                style="max-width: 200px;" onclick="addToCart({{ product.id }}, this)">
-                            Add to Cart
+                                style="max-width: 250px;" onclick="addToCart({{ product.id }}, this)">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
                         </button>
                     
                         <button class="btn btn-outline-secondary btn-lg">
@@ -467,14 +461,40 @@
                                     <span class="text-muted">({{ product.reviews.count }})</span>
                                 </div>
                             </div>
+                            
 
                             <div class="mt-auto">
+                                {% if product.is_size %}
+                                            <div class="mb-2" style="display: flex; flex-direction: row; align-items: center; text-align: center; justify-content: center;">
+                                                <input type="text" 
+                                                       id="size-{{ product.id }}" 
+                                                       class="form-control form-control-sm product-size" 
+                                                       placeholder="Select or enter size"
+                                                       list="sizes-{{ product.id }}">
+                                                <datalist id="sizes-{{ product.id }}">
+                                                    {% if product.sizes %}
+                                                        {% for size in product.sizes %}
+                                                            <option value="{{ size }}">{{ size }}</option>
+                                                        {% endfor %}
+                                                    {% else %}
+                                                        <option value="XS">XS</option>
+                                                        <option value="S">S</option>
+                                                        <option value="M">M</option>
+                                                        <option value="L">L</option>
+                                                        <option value="XL">XL</option>
+                                                        <option value="XXL">XXL</option>
+                                                        <option value="Free">Free</option>
+                                                    {% endif %}
+                                                </datalist>
+                                            </div>
+                                        {% endif %}
+                                
                                 <a  href="{% url 'product-detail' product.slug %}" class="btn btn-outline-primary w-100 mb-2 btn-view-details">View Details</a>
                                 {% if product.stock > 0 %}
                                     <!-- Add to Cart Button -->
                                     <button class="btn btn-primary w-100 add-to-cart-btn btn-add-to-cart" 
                                             id="add-btn-{{ product.id }}"
-                                            data-id="{{ product.id }}">
+                                            data-id="{{ product.id }}" onclick="addToCart({{ product.id }}, this)">
                                         Add to Cart
                                     </button>
                                 {% else %}

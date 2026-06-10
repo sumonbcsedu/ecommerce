@@ -107,4 +107,5 @@ document.addEventListener('DOMContentLoaded', function() {
         const sizeInput = document.getElementById('size-' + productId);
         const sizeValue = sizeInput ? sizeInput.value.trim() : null;
     }
+
 });
