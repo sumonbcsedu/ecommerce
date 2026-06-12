@@ -6,7 +6,24 @@
 
 {% block content %}
 
-
+<style>
+    .swiper-pagination {
+        bottom: 10px !important; /* ডটসের পজিশন ঠিক করতে */
+        z-index: 10;            /* যেন অন্য এলিমেন্টের নিচে ঢাকা না পড়ে */
+    }
+    .heading-col{
+        width:50%;
+        margin-top: 60px;
+        padding: 20px;
+    }
+        @media(max-width: 768.9px) {
+            .heading-col{
+                width:100%;
+                margin-top: 20px;
+                margin-left:10px;
+            }
+        }
+</style>
 <section class="hero-section-carousel" style="background-repeat: no-repeat;background-size: cover;">
       
 
@@ -22,7 +39,7 @@
                 <div class="swiper-slide">
                   <a href="{% url 'category' category.slug %}" class="text-center text-decoration-none d-block">
                     <img src="{% if category.image %}{{ category.image.url }}{% else %}{% static 'images/category-thumb-1.jpg' %}{% endif %}" class="rounded-circle category-img-top" alt="{{ category.name }}" title="{{ category.name }}" loading="lazy"> 
-                    <h4 class="category-title-top" style="font-family: 'SolaimanLipi', sans-serif;">{{ category.name }}</h4>
+                    <h4 class="category-title-top" style="font-family: 'SolaimanLipi', sans-serif;">{{ category.name|split:"("|first }}</h4>
                   </a>
                 </div>
                 {% endfor %}
@@ -40,29 +57,30 @@
         <div class="container-lg">
         <div class="row">
             
-          <div class="col-lg-6 pt-5 mt-5">
-            <h2><span class="fw-bold text-primary">Organic</span> Foods at your <span class="fw-bold">Doorsteps</span></h2>
-            <p class="fs-4">Any time, any place, instant delivery.</p>
+          <div class="heading-col" style="border-radius: 10px;padding: 0;">
+            <h2><span class="fw-bold text-primary" style="font-family: 'SolaimanLipi', sans-serif; text-align: center;">তব তনু মনে আজ</span> <span class="fw-bold"></span></h2>
+            <p class="fs-4 text-secondary" style="font-family: 'SolaimanLipi', sans-serif; text-align: center;">ছুয়ে যাক একটুখানি সাজ......</p>
             <div class="d-flex gap-3">
               <a href="{% url 'products-list' %}" class="btn btn-primary text-uppercase fs-10 rounded-pill px-4 py-3 mt-3">Start Shopping</a>
-              <a href="{% url 'register' %}" class="btn btn-dark text-uppercase fs-6 rounded-pill px-4 py-3 mt-3">Join Now</a>
+              <a href="{% url 'register' %}" class="btn btn-outline-primary text-uppercase fs-6 rounded-pill px-4 py-3 mt-3">Join Now</a>
             </div>
             <div class="row my-5">
               <div class="col">
-                <div class="row text-dark">
+                <div class="row" style="color:#ca3870">
                   <div class="col-auto"><p class="fs-1 fw-bold lh-sm mb-0">14k+</p></div>
                   <div class="col"><p class="text-uppercase lh-sm mb-0">Product Varieties</p></div>
                 </div>
               </div>
               <div class="col">
-                <div class="row text-dark">
+                <div class="row" style="color:#ca3870">
                   <div class="col-auto"><p class="fs-1 fw-bold lh-sm mb-0">50k+</p></div>
                   <div class="col"><p class="text-uppercase lh-sm mb-0">Happy Customers</p></div>
                 </div>
               </div>
               <div class="col">
-                <div class="row text-dark">
+                <div class="row" style="color:#ca3870">
                   <div class="col-auto"><p class="fs-1 fw-bold lh-sm mb-0">10+</p></div>
+                  <br>
                   <div class="col"><p class="text-uppercase lh-sm mb-0">Store Locations</p></div>
                 </div>
               </div>
@@ -79,8 +97,8 @@
                 </div>
                 <div class="col-md-9">
                   <div class="card-body p-0">
-                    <h5 class="text-light">Fresh from farm</h5>
-                    <p class="card-text">No chemicals, no preservatives. Just pure, natural goodness.</p>
+                    <h5 class="text-light">পরম যত্নে, বাছাইকৃত রত্নে</h5>
+                    <p class="card-text">আভিজাত্য, ঐতিহ্য ও ব্যক্তিত্ব আর মননে চরম.</p>
                   </div>
                 </div>
               </div>
@@ -94,8 +112,8 @@
                 </div>
                 <div class="col-md-9">
                   <div class="card-body p-0">
-                    <h5 class="text-light">100% Organic</h5>
-                    <p class="card-text">Certified organic products, grown without harmful chemicals.</p>
+                    <h5 class="text-light">সাজুন আপন মনে</h5>
+                    <p class="card-text">স্বল্প দামে ক্লাসিক ভূষণ, সাজুক এবার আপন ভুবন</p>
                   </div>
                 </div>
               </div>
@@ -109,8 +127,8 @@
                 </div>
                 <div class="col-md-9">
                   <div class="card-body p-0">
-                    <h5 class="text-light">Free delivery</h5>
-                    <p class="card-text">Get your products delivered for free within a short period.</p>
+                    <h5 class="text-light">হোম ডেলিভারি</h5>
+                    <p class="card-text">আপনার ওর্ডার গ্রহণের ৪-৬ দিনের মধ্যে পৌছে যাবে আপনার ঠিকানায়.</p>
                   </div>
                 </div>
               </div>
@@ -125,10 +143,10 @@
       <div class="container-lg">
         <div class="row">
           <div class="col-md-12">
-
+<hr>
             <div class="section-header d-flex flex-wrap justify-content-between mb-5">
               <h2 class="section-title">Category</h2>
-
+                
               <div class="d-flex align-items-center">
                 <a href="{% url 'products-list' %}" class="btn btn-primary me-2">View All</a>
                 <div class="swiper-buttons">
@@ -184,9 +202,10 @@
 
         <!-- Featured Products Section -->
         <h2 class="mb-4">Featured Products</h2>
+        <hr>
         <div class="row" style="font-family: 'SolaimanLipi', sans-serif;">
             {% for product in featured_products %}
-                <div class="col-md-4 col-lg-3 mb-4">
+                <div class="col-md-4 col-lg-3 mb-4 product-card" >
                     <div class="card h-100 shadow-sm product-card position-relative">
                         <!-- Quick View Button -->
                         <button class="btn btn-light btn-sm position-absolute top-0 end-0 m-2 rounded-circle shadow-sm quick-view-btn" 
@@ -279,6 +298,7 @@
             {% endfor %}
         </div>
     <!-- Carousel Section -->
+    <hr>
     <div id="homeCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
         <div class="carousel-indicators">
             {% for slide in slides %}
@@ -564,7 +584,9 @@
         cursor: not-allowed;
     }
     @media(max-width: 768.9px) {
-        
+        .swiper-pagination {
+            display: inline-block !important;
+        }
         .category-carousel .swiper-slide {
             padding: 0 0px;
             flex-shrink: 1;
@@ -612,7 +634,6 @@
             spaceBetween: 20,
             freeMode: true,
             loop: false,
-            dots:true,
             grabCursor: true,
             touchEventsTarget: 'wrapper',
             allowTouchMove: true,
