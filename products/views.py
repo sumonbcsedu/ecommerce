@@ -96,7 +96,7 @@ def index(request):
     categories = Category.objects.prefetch_related(
         Prefetch('products', queryset=Product.objects.filter(status='active'))
     ).all()
-    featured_products = Product.objects.filter(status='active', rating__gte=4).order_by('-rating')[:12]
+    featured_products = Product.objects.filter(status='active', rating__gte=3).order_by('-rating')[:12]
     slides = Carousel.objects.filter(status='active')
     
     # Get cart product IDs
@@ -211,6 +211,8 @@ def product_detail(request, slug):
     # Check if in cart
     in_cart = False
     cart_quantity = 0
+    cart_product_ids = []
+    cart_quantities = {}
     from cart.models import Cart
     
     cart = None

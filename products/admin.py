@@ -4,21 +4,21 @@ from .models import Category, Product, Review, Carousel, Customer, SiteSetting
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ['serial', 'name', 'slug', 'created_at']
+    list_display = ['name', 'slug', 'created_at']
     search_fields = ['name', 'slug']
     prepopulated_fields = {'slug': ('name',)}
 
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ['serial', 'name', 'category', 'price', 'stock', 'status', 'rating', 'created_at']
+    list_display = ['name', 'category', 'price', 'stock', 'status', 'rating', 'created_at']
     list_filter = ['status', 'category', 'created_at']
     search_fields = ['name', 'description', 'slug']
-    readonly_fields = ['created_at', 'updated_at', 'rating']
+    readonly_fields = ['created_at', 'updated_at',]
     prepopulated_fields = {'slug': ('name',)}
     fieldsets = (
         ('Basic Information', {
-            'fields': ('serial', 'name', 'slug', 'description', 'category')
+            'fields': ('name', 'slug', 'description', 'category')
         }),
         ('Pricing & Stock', {
             'fields': ('price','offer_price', 'stock')

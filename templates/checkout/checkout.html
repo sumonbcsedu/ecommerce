@@ -67,7 +67,12 @@
   opacity: 1;
   pointer-events: auto;
 }
-
+.sticky-top {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 /* OTP Container Card */
 .otp-card {
   background: #fff;
@@ -78,6 +83,7 @@
   width: 90%;
   text-align: center;
   position: relative;
+  z-index: 1030; 
 }
 
 .close-btn {
@@ -338,7 +344,7 @@
                                 </div>
 
                                 <!-- Bank Transfer -->
-                                <div class="form-check payment-option p-3 rounded mb-3">
+                               <!--<div class="form-check payment-option p-3 rounded mb-3">
                                     <input class="form-check-input" type="radio" name="payment_method" id="bank" value="bank_transfer">
                                     <label class="form-check-label w-100" for="bank">
                                         <div class="d-flex align-items-center justify-content-between">
@@ -349,7 +355,7 @@
                                             <i class="fas fa-university text-primary"></i>
                                         </div>
                                     </label>
-                                </div>
+                                </div>-->
                             </div>
                         </div>
                     </div>
@@ -406,7 +412,7 @@
 
                         <div class="mb-2 d-flex justify-content-between">
                             <span>Shipping:</span>
-                            <span>&#2547;20</span>
+                            <span id="shippingCost">&#2547;110(Outside Bogura)</span>
                         </div>
 
                         <div class="mb-3 d-flex justify-content-between">
@@ -520,18 +526,27 @@
 
     <script>
         // Calculate tax and total
-        function updateTotals() {
+        /*function updateTotals( shippingCost) {
             const subtotal = parseFloat('{{ total_price|floatformat:2 }}');
             const tax = (0).toFixed(2);
-            const total = (subtotal + 20).toFixed(2);
+            const total = (subtotal + shippingCost).toFixed(2);
             
             document.getElementById('taxAmount').textContent = '৳' + tax;
             document.getElementById('totalAmount').textContent = '৳' + total;
+        }*/
+        function updateTotals( shippingCost) {
+            
+            
+            const subtotal = document.getElementById('subtotal') ? parseFloat(document.getElementById('subtotal').textContent.replace('৳', '')) : parseFloat('{{ total_price|floatformat:2 }}');
+            const tax = (0).toFixed(2);
+            const total = (subtotal + shippingCost).toFixed(2);
+            document.getElementById('shippingCost').textContent = '৳' + shippingCost;
+            document.getElementById('taxAmount').textContent = '৳' + tax;
+            document.getElementById('totalAmount').textContent = '৳' + total;
         }
-
         // Initialize form
         document.addEventListener('DOMContentLoaded', function() {
-            updateTotals();
+            
             loadDivisions();
 
             const divisionSelect = document.getElementById('division');
@@ -566,12 +581,19 @@
 
             // District change handler
             districtSelect.addEventListener('change', function() {
+                
+                        
                 if (!this.value) {
                     upazilaSelect.innerHTML = '<option value="">Select an upazila</option>';
                     unionSelect.innerHTML = '<option value="">Select a union</option>';
                     return;
                 }
-
+                if(this.value === "14"){
+                            updateTotals(80);
+                        }  
+                        else {
+                            updateTotals(110);
+                }  
                 fetch(`{% url "region:api-upazillas" %}?district_id=${this.value}`)
                     .then(response => response.json())
                     .then(data => {
@@ -589,6 +611,8 @@
 
             // Upazila change handler
             upazilaSelect.addEventListener('change', function() {
+                
+                
                 if (!this.value) {
                     unionSelect.innerHTML = '<option value="">Select a union</option>';
                     return;
@@ -798,7 +822,7 @@
             verifyBtn.setAttribute("disabled", true);
         }
         }
-
+        
         // 4. Submit Validation Feedback Action
         verifyBtn.addEventListener("click", () => {
             const code = Array.from(inputs).map(i => i.value).join("");

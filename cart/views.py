@@ -69,7 +69,8 @@ def cart_view(request):
     total_items = sum(item.quantity for item in cart_items)
     cart_total_float = float(cart_total)
     tax_total = 0  # No tax
-    order_total = round(cart_total_float + 20, 2)  # Add 20 TK shipping
+    order_total = round(cart_total_float + 110, 2)
+    order_total2 = round(cart_total_float + 80, 2)  # Add 110 TK shipping
     
     context = {
         'cart': cart,
@@ -77,6 +78,7 @@ def cart_view(request):
         'cart_total': f'{cart_total_float:.2f}',
         'tax_total': f'{tax_total:.2f}',
         'order_total': f'{order_total:.2f}',
+        'order_total2': f'{order_total2:.2f}',
         'total_items': total_items,
     }
     return render(request, 'cart/cart.html', context)
@@ -97,9 +99,9 @@ def add_to_cart(request, product_id):
     size = None
     if product.is_size:
         size = request.POST.get('size', '').strip() or None
-        print(f"Received size: '{size}' for product {product.name}" f"(quantity={quantity}, is_size={product.is_size})")
+        print(f"Received size: '{size}' for product {product.name}")
     # Build lookup dict based on whether product has sizes
-    lookup = {'cart': cart, 'product': product,'size': size}
+    lookup = {'cart': cart, 'product': product}
     if product.is_size:
         lookup['size'] = size
     
@@ -107,7 +109,7 @@ def add_to_cart(request, product_id):
         **lookup,
         defaults={'quantity': quantity, 'size': size if product.is_size else None}
     )
-    print(f"CartItem lookup: {lookup}, created: {created}, cart_item: {cart_item}")
+    
     if not created:
         cart_item.quantity += quantity
         cart_item.save()
@@ -242,7 +244,12 @@ def checkout(request):
         
         # Calculate totals
         subtotal = float(total_price)
-        shipping_cost = 20  # 20 TK shipping
+        shipping_cost = 20
+        if district_id == '14':
+            shipping_cost = 80
+        else:
+            shipping_cost = 110  # Free shipping for Dhaka
+          # 20 TK shipping
         tax = 0  # No tax
         total = subtotal + shipping_cost + tax
         

@@ -15,13 +15,7 @@ class Command(BaseCommand):
 
         # Create categories
         categories_data = [
-            {'name': 'Electronics', 'slug': 'electronics'},
-            {'name': 'Clothing', 'slug': 'clothing'},
-            {'name': 'Home & Garden', 'slug': 'home-garden'},
-            {'name': 'Sports & Outdoors', 'slug': 'sports-outdoors'},
-            {'name': 'Books', 'slug': 'books'},
-            {'name': 'Vegetables', 'slug': 'vegetables'},
-            {'name': 'Grocery', 'slug': 'grocery'},
+            
         ]
 
         categories = []
@@ -36,67 +30,32 @@ class Command(BaseCommand):
 
         # Create products
         products_data = [
-            {'name': 'Wireless Bluetooth Headphones', 'category': 'electronics'},
-            {'name': 'USB-C Fast Charger', 'category': 'electronics'},
-            {'name': 'Premium Cotton T-Shirt', 'category': 'clothing'},
-            {'name': 'Running Shoes', 'category': 'clothing'},
-            {'name': 'Stainless Steel Water Bottle', 'category': 'sports-outdoors'},
-            {'name': 'Yoga Mat', 'category': 'sports-outdoors'},
-            {'name': 'LED Desk Lamp', 'category': 'home-garden'},
-            {'name': 'Plant Pot Set', 'category': 'home-garden'},
-            {'name': 'Python Programming Book', 'category': 'books'},
-            {'name': 'Web Development Guide', 'category': 'books'},
-            {'name': 'Gaming Mouse', 'category': 'electronics'},
-            {'name': 'Mechanical Keyboard', 'category': 'electronics'},
-            {'name': 'Winter Jacket', 'category': 'clothing'},
-            {'name': 'Gym Dumbbell Set', 'category': 'sports-outdoors'},
-            {'name': 'Coffee Table', 'category': 'home-garden'},
-            # Vegetables
-            {'name': 'Fresh Tomatoes', 'category': 'vegetables'},
-            {'name': 'Organic Carrots', 'category': 'vegetables'},
-            {'name': 'Crispy Lettuce', 'category': 'vegetables'},
-            {'name': 'Green Bell Peppers', 'category': 'vegetables'},
-            {'name': 'Fresh Cucumbers', 'category': 'vegetables'},
-            {'name': 'Purple Onions', 'category': 'vegetables'},
-            {'name': 'Broccoli Florets', 'category': 'vegetables'},
-            {'name': 'Cauliflower', 'category': 'vegetables'},
-            {'name': 'Spinach Bunch', 'category': 'vegetables'},
-            {'name': 'Garlic Bulbs', 'category': 'vegetables'},
-            {'name': 'Potatoes', 'category': 'vegetables'},
-            {'name': 'Sweet Potatoes', 'category': 'vegetables'},
-            {'name': 'Radishes', 'category': 'vegetables'},
-            {'name': 'Green Beans', 'category': 'vegetables'},
-            {'name': 'Cabbage', 'category': 'vegetables'},
-            # Grocery
-            {'name': 'Basmati Rice (5kg)', 'category': 'grocery'},
-            {'name': 'Whole Wheat Flour (2kg)', 'category': 'grocery'},
-            {'name': 'Olive Oil (500ml)', 'category': 'grocery'},
-            {'name': 'Vegetable Oil (1L)', 'category': 'grocery'},
-            {'name': 'Salt (1kg)', 'category': 'grocery'},
-            {'name': 'Sugar (1kg)', 'category': 'grocery'},
-            {'name': 'Milk (1L)', 'category': 'grocery'},
-            {'name': 'Butter (250g)', 'category': 'grocery'},
-            {'name': 'Cheese Block (500g)', 'category': 'grocery'},
-            {'name': 'Eggs (12 pack)', 'category': 'grocery'},
-            {'name': 'Chicken Breast (1kg)', 'category': 'grocery'},
-            {'name': 'Ground Beef (1kg)', 'category': 'grocery'},
-            {'name': 'Pasta (500g)', 'category': 'grocery'},
-            {'name': 'Canned Tomatoes (400g)', 'category': 'grocery'},
-            {'name': 'Black Beans (400g)', 'category': 'grocery'},
-            {'name': 'Chickpeas (400g)', 'category': 'grocery'},
-            {'name': 'Peanut Butter (500g)', 'category': 'grocery'},
-            {'name': 'Honey (500ml)', 'category': 'grocery'},
-            {'name': 'Tea Bags (50 pack)', 'category': 'grocery'},
-            {'name': 'Coffee (500g)', 'category': 'grocery'},
-            {'name': 'Bread Loaf', 'category': 'grocery'},
-            {'name': 'Cereal Mix (400g)', 'category': 'grocery'},
-            {'name': 'Yogurt (500ml)', 'category': 'grocery'},
-            {'name': 'Apple Juice (1L)', 'category': 'grocery'},
-            {'name': 'Orange Juice (1L)', 'category': 'grocery'},
-            {'name': 'Almonds (250g)', 'category': 'grocery'},
-            {'name': 'Cashews (250g)', 'category': 'grocery'},
-            {'name': 'Raisins (200g)', 'category': 'grocery'},
-            {'name': 'Dark Chocolate (100g)', 'category': 'grocery'},
+            # হাতে তৈরি গহনা (Handmade Jewelry)
+            {'name': 'স্বর্ণ নেকলেস', 'category': 'মালা(Necklace )'},
+            {'name': 'চাঁদির ঝুমকা', 'category': 'মালা(Necklace )'},
+            {'name': 'পাথরের আংটি', 'category': 'ব্রেসলেট(Bracelete)'},
+            {'name': 'মুক্তার ব্রেসলেট', 'category': 'ব্রেসলেট(Bracelete)'},
+            {'name': 'পিতলের কান্ঠি', 'category': 'মালা(Necklace )'},
+            {'name': 'রুদ্রাক্ষের মালা', 'category': 'মালা(Necklace )'},
+            {'name': 'রঙিন পুঁতির নেকলেস', 'category': 'মালা(Necklace )'},
+            {'name': 'হাতে খোদাই করা লকেট', 'category': 'মালা(Necklace )'},
+            # ব্যাগ (ব্যাগ (Bag))
+            {'name': 'হাতের কাজের ব্যাগ', 'category': 'ব্যাগ (Bag)'},
+            {'name': 'কাঁধের কারুশিল্প ব্যাগ', 'category': 'ব্যাগ (Bag)'},
+            {'name': 'পিঠে বহনের ব্যাগ', 'category': 'ব্যাগ (Bag)'},
+            {'name': 'রঙিন তাঁতের ব্যাগ', 'category': 'ব্যাগ (Bag)'},
+            {'name': 'জুট থেকে তৈরি ব্যাগ', 'category': 'ব্যাগ (Bag)'},
+            {'name': 'পুঁতির কাজের ছোট ব্যাগ', 'category': 'ব্যাগ (Bag)'},
+            # ফুলের তোড়া (ফুলের তোড়া(Bouquets))
+            {'name': 'গোলাপের তোড়া', 'category': 'ফুলের তোড়া(Bouquets)'},
+            {'name': 'সূর্যমুখীর তোড়া', 'category': 'ফুলের তোড়া(Bouquets)'},
+            {'name': 'মিশ্র ফুলের তোড়া', 'category': 'ফুলের তোড়া(Bouquets)'},
+            {'name': 'লিলির তোড়া', 'category': 'ফুলের তোড়া(Bouquets)'},
+            {'name': 'গেন্দার তোড়া', 'category': 'ফুলের তোড়া(Bouquets)'},
+            {'name': 'অর্কিডের তোড়া', 'category': 'ফুলের তোড়া(Bouquets)'},
+            {'name': 'বসন্তকালীন ফুলের সংগ্রহ', 'category': 'ফুলের তোড়া(Bouquets)'},
+            # পোশাক (Clothing)
+            
         ]
 
         for prod_data in products_data:
@@ -104,13 +63,22 @@ class Command(BaseCommand):
             
             # Set price ranges based on category
             if prod_data['category'] == 'vegetables':
-                price = round(random.uniform(2, 15), 2)
+                price = round(random.uniform(20, 150), 2)
                 stock = random.randint(20, 200)
             elif prod_data['category'] == 'grocery':
-                price = round(random.uniform(1.5, 50), 2)
+                price = round(random.uniform(50, 500), 2)
                 stock = random.randint(15, 150)
+            elif prod_data['category'] == 'মালা(Necklace )':
+                price = round(random.uniform(500, 2000), 2)
+                stock = random.randint(5, 50)
+            elif prod_data['category'] == 'ব্যাগ (Bag)':
+                price = round(random.uniform(800, 3000), 2)
+                stock = random.randint(5, 50)
+            elif prod_data['category'] == 'ফুলের তোড়া(Bouquets)':
+                price = round(random.uniform(600, 2500), 2)
+                stock = random.randint(10, 100)
             else:
-                price = round(random.uniform(10, 500), 2)
+                price = round(random.uniform(300, 1500), 2)
                 stock = random.randint(5, 100)
             
             product, created = Product.objects.get_or_create(

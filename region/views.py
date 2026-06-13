@@ -6,7 +6,7 @@ from .models import Division, District, Upazilla, Union
 @require_http_methods(["GET"])
 def get_divisions(request):
     """Get all active divisions"""
-    divisions = Division.objects.filter(is_active=True).values('id', 'name', 'name_en')
+    divisions = Division.objects.all().values('id', 'name', 'name_en')
     return JsonResponse({'divisions': list(divisions)})
 
 @require_http_methods(["GET"])
@@ -18,7 +18,7 @@ def get_districts(request):
     
     districts = District.objects.filter(
         division_id=division_id, 
-        is_active=True
+        # is_active=True
     ).values('id', 'name', 'name_en')
     return JsonResponse({'districts': list(districts)})
 
@@ -31,7 +31,7 @@ def get_upazillas(request):
     
     upazillas = Upazilla.objects.filter(
         district_id=district_id, 
-        is_active=True
+        # is_active=True
     ).values('id', 'name', 'name_en')
     return JsonResponse({'upazillas': list(upazillas)})
 
@@ -44,6 +44,6 @@ def get_unions(request):
     
     unions = Union.objects.filter(
         upazilla_id=upazilla_id, 
-        is_active=True
+        # is_active=True
     ).values('id', 'name', 'name_en')
     return JsonResponse({'unions': list(unions)})
